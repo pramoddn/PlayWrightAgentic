@@ -1,0 +1,43 @@
+{
+  "name": "orangehrm-playwright-automation",
+  "version": "1.0.0",
+  "description": "OrangeHRM E2E Test Automation with Playwright + Cucumber.js",
+  "main": "index.js",
+  "scripts": {
+    "test": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js",
+    "test:smoke": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @smoke",
+    "test:regression": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @regression",
+    "test:login": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @login",
+    "test:admin": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @admin",
+    "test:pim": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @pim",
+    "test:leave": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @leave",
+    "test:recruitment": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @recruitment",
+    "test:dashboard": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --tags @dashboard",
+    "test:rerun": "cross-env ENV=preProd cucumber-js --config=config/cucumber.js --dry-run false",
+    "test:report": "node scripts/generateReport.js",
+    "posttest": "node scripts/generateReport.js"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "orangehrm",
+    "e2e",
+    "automation"
+  ],
+  "author": "QA Team",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.6.0",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "@types/winston": "^2.4.4",
+    "cross-env": "^7.0.3",
+    "dotenv": "^16.6.1",
+    "multiple-cucumber-html-reporter": "^3.9.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2",
+    "winston": "^3.13.1"
+  }
+}
